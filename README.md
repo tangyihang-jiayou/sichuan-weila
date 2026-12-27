@@ -9,3 +9,5 @@
 电脑上用空格蓄力，鼠标或方向键移动，P 暂停，M 静音。战报二维码保存本局路线和成绩，好友可以挑战同一锅。
 
 纯静态网页。在本目录运行 `python3 -m http.server` 即可本地试玩，运行 `node --test tests/flight.cjs` 检查玩法。
+
+运行 `node offline.cjs` 可生成单文件离线版 `weila.html`。
