@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#069acf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>四川微辣 · 一口火锅，熊猫起飞！</title>
+<meta name="description" content="老板说只放了一点点辣。按住加辣，松手起飞！左右滑动吃海椒、躲牛奶，凑齐三张红中，变脸冲出大气层。">
+<meta property="og:title" content="四川微辣 · 一口火锅，熊猫起飞！">
+<meta property="og:description" content="老板说只放了一点点辣。看你能飞多高？">
+<meta property="og:image" content="https://tangyihang-jiayou.github.io/sichuan-weila/assets/cover.jpg">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" as="font" href="assets/fonts/hero.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/title.webp">
+<link rel="preload" as="image" href="assets/diner.webp">
+<link rel="preload" as="image" href="assets/alley.webp" media="(max-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="assets/street.webp" media="(min-aspect-ratio: 4/5)">
+<style>
+@font-face {font-family: Hero;src:url(assets/fonts/hero.woff2) format('woff2');font-display:swap}
+@font-face {font-family: Digits;src:url(assets/fonts/digits.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;position:fixed;inset:0;background:#079cd4;color:#fff6db;overscroll-behavior:none;font-family:Hero,sans-serif;user-select:none;-webkit-user-select:none;overflow:hidden}
+canvas{width:100%;height:100%;display:block;touch-action:none;outline:none;-webkit-touch-callout:none}
+#safe{position:absolute;pointer-events:none;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom)}
+#loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse,#ffe478,#ffac18);color:#211430;font-size:clamp(22px,4vh,42px)}
+#loading img{height:19vh;margin:0 auto 3vh;animation:bob .38s infinite alternate ease-in-out}
+@keyframes bob{to{transform:translateY(-2vh) rotate(6deg)}}
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:none;color:#fff7da;background:#1a102ad9}
+dialog[open]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.5vh}
+dialog::backdrop{background:transparent}
+dialog img{width:auto;height:auto;max-height:76%;max-width:92%;border:3px solid #21142e;border-radius:16px;box-shadow:0 8px 0 #151126}
+dialog p{margin:0;font-size:19px;letter-spacing:1px}
+dialog div{display:flex;gap:8px}
+button,a{display:block;font:21px Hero,sans-serif;padding:9px clamp(8px,3vw,20px);background:#ffdf39;border-radius:18px;border:3px solid #19142b;box-shadow:0 4px 0 #151126;cursor:pointer;color:#201329;text-decoration:none}
+button{background:#fff5d7}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="四川微辣。按住空格蓄力，松手起飞。左右方向键移动，吃辣椒躲牛奶。辣度耗尽时连按六下空格回锅。P 键暂停，M 键静音，H 键查看玩法。">请用支持 Canvas 的浏览器打开游戏。</canvas>
+<div id="safe"></div>
+<div id="loading"><img src="assets/icon.png" alt=""><span>锅底烧开中…</span></div>
+<dialog id="poster"><img alt="四川微辣飞行战报"><p>长按图片保存，扫码挑战</p><div><button type="button">返回</button><a download="四川微辣.png">保存战报</a><button type="button" id="copy">复制挑战</button></div></dialog>
+<script src="engine.js"></script>
+<script src="sound.js"></script>
+<script src="sky.js"></script>
+<script src="vendor/qr.js"></script>
+<script src="challenge.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
